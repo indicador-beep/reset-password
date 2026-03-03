@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Redirecionando...</title>
+  <style>
+    body {
+      font-family: Arial;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      background:#f4f6f9;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Redirecionando para redefinição de senha...</h2>
+
+<script>
+(function() {
+
+  // Captura fragmento do Supabase (#access_token=...)
+  const hash = window.location.hash;
+
+  if (!hash || hash.length < 10) {
+    document.body.innerHTML = "<h3>Link inválido ou expirado.</h3>";
+    return;
+  }
+
+  // URL do seu Apps Script
+  const GAS_URL = "https://script.google.com/macros/s/AKfycbz4zhswC3_OEz0sM25XJk4tizIBWYaeCwrxv7gWpJaW86gMd2bdwJs_8fCA5oi6fYWM/exec?page=reset";
+
+  // Redireciona mantendo o hash
+  window.location.href = GAS_URL + hash;
+
+})();
+</script>
+
+</body>
+</html>
